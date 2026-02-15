@@ -1,0 +1,161 @@
+*{
+    margin: 0;
+    padding: 0;
+    font-family: 'poppins', sans-serif;
+    box-sizing: border-box;
+}
+.container{
+    width: 100%;
+    min-height: 100vh;
+    padding: 10px;
+    background: linear-gradient(135deg, #153677, #4e085f);
+
+}
+.todo-app{
+    width: 100%;
+    max-width: 540px;
+    background: #fff;
+    margin: 100px auto 2px;
+    padding: 40px 30px 70px;
+    border-radius: 10px;
+}
+.todo-app h2{
+    color: #002765;
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.todo-app h2 img{
+    width: 30px;
+    margin-left: 10px;
+}
+.row{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #edeef0;
+    border-radius: 30px;
+    padding-left: 20px;
+    margin-bottom: 20px;
+}
+input{
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 10px;
+    font-weight: 14px;
+}
+button{
+    border: none;
+    outline: none;
+    padding: 16px 50px;
+    background: #ff5945;
+    color: black;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 40px;
+}
+
+ul li{
+    list-style: none;
+    font-size: 17px;
+    padding: 12px 8px 12px 50px;
+    user-select: none;
+    cursor: pointer;
+    position: relative;
+}
+
+ul li::before{
+    /* ul li::before adds something before every <li> element inside a <ul> */
+    content: '';
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background-image: url(images/unchecked.png);
+    background-size: cover;
+    background-position: center;
+    top: 12px;
+    left: 8px;
+    border-radius: 50%;
+}
+ul li.checked{
+    color: #555;
+    text-decoration: line-through;
+}
+ul li.checked::before{
+    background-image: url(images/checked.png);
+}
+ul li span{
+    position: absolute;
+    right: 0;
+    top: 5px;
+    width: 40px;
+    height: 40px;
+    font-size: 22px;
+    color: #555;
+    text-align: center;
+    border-radius: 50%;
+}
+ul li span:hover{
+    color: #edeef0;
+}
+
+/* Responsive: improve layout and touch targets on small screens */
+@media (max-width: 600px) {
+    .container{
+        padding: 12px;
+    }
+    .todo-app{
+        margin: 40px auto 20px;
+        padding: 24px 18px 36px;
+        border-radius: 8px;
+        max-width: 420px;
+    }
+    .todo-app h2 img{
+        width: 26px;
+        margin-left: 8px;
+    }
+    .row{
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px;
+    }
+    input{
+        padding: 14px;
+        font-size: 16px;
+    }
+    button{
+        padding: 12px 18px;
+        font-size: 16px;
+        border-radius: 12px;
+        margin-top: 10px;
+        width: 100%;
+    }
+    ul li{
+        font-size: 18px;
+        padding: 16px 12px 16px 56px;
+    }
+    ul li::before{
+        width: 36px;
+        height: 36px;
+        top: 14px;
+        left: 10px;
+    }
+    ul li span{
+        width: 44px;
+        height: 44px;
+        font-size: 24px;
+        top: 6px;
+    }
+}
+
+/* Extra small phones */
+@media (max-width: 360px) {
+    .todo-app{
+        padding: 18px 14px 28px;
+        margin: 24px 12px;
+    }
+    .todo-app h2{ font-size: 18px; }
+    button{ padding: 10px 14px; font-size: 15px; }
+}
